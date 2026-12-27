@@ -12,22 +12,44 @@ make
 
 This creates `libft.a`. To include linked-list routines, build with `make bonus`; use `make fclean` before rebuilding when changing variants.
 
-## Use in your project
+## Example: splitting a string
 
 ```c
+#include <stdio.h>
+#include <stdlib.h>
 #include "libft.h"
 
 int main(void)
 {
-    ft_putstr_fd("Hello, world!\n", 1);
-    return (0);
+    char **words = ft_split("C,Swift,Unix", ',');
+    if (!words)
+        return 1;
+    for (int i = 0; words[i]; ++i)
+    {
+        printf("[%d] %s (length: %zu)\n", i, words[i], ft_strlen(words[i]));
+        free(words[i]);
+    }
+    free(words);
+    return 0;
 }
 ```
 
+Save as `demo.c` in the repository root:
+
 ```sh
-cc main.c libft.a -I includes -o main
-./main
+cc -Wall -Wextra -Werror -I includes demo.c libft.a -o demo
+./demo
 ```
+
+Actual output (built and executed on macOS ARM64):
+
+```text
+[0] C (length: 1)
+[1] Swift (length: 5)
+[2] Unix (length: 4)
+```
+
+Each allocated word and the array are freed after use.
 
 ## Library surface
 
