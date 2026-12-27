@@ -2,6 +2,11 @@
 
 <p align="center"><b><i>A reusable C utility library developed during the 42 curriculum.</i></b></p>
 
+<p align="center"><img src="docs/assets/demo.png" alt="Actual ft_split and ft_strlen demonstration, compiled and executed on Apple Silicon." width="760"></p>
+
+*Actual ft_split and ft_strlen demonstration, compiled and executed on Apple Silicon. Terminal transcript rendered as PNG.*
+
+
 ## Build
 
 ```sh
